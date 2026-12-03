@@ -1,0 +1,23 @@
+/* Таємний Санта v2.1 — статус подарунка, нагадування організатора, лічильники. Лише для santa.html. */
+
+/* Статус подарунка на картці учасника */
+.sg-status { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.sg-status li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border-radius: 12px;
+  background: rgba(169, 200, 255, .06); border: 1px solid rgba(169, 200, 255, .18); color: var(--text-2); font-size: 15.5px; line-height: 1.45; }
+.sg-status li.is-ok { color: var(--text); background: rgba(143, 227, 192, .1); border-color: rgba(143, 227, 192, .35); }
+.sg-status li::before { content: '○'; flex: none; color: var(--text-2); font-weight: 900; }
+.sg-status li.is-ok::before { content: '✓'; color: var(--pine); }
+
+.sg-btns { margin-top: 16px; }
+.sg-toggle[aria-pressed="true"] { border-color: rgba(143, 227, 192, .7); background: rgba(143, 227, 192, .12); color: var(--text); }
+.sg-toggle[aria-pressed="true"]::after { content: ' ✓'; color: var(--pine); font-weight: 900; }
+
+/* Організатор: лічильник подарунків і «нагадати» */
+.sg-count { display: block; margin: 10px 0 0; }
+.sg-nudge { margin-top: 10px; }
+
+@media (max-width: 560px) {
+  .sg-btns { flex-direction: column; align-items: stretch; }
+  .sg-btns .btn { width: 100%; justify-content: center; }
+  .sg-status li { font-size: 15px; }
+}

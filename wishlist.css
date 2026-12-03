@@ -1,0 +1,128 @@
+/* Сніжок — «Список бажань» v3: картки з фото/емодзі, «дуже хочу», кількість, перетягування, онбординг у 3 кроки,
+   фільтр і сортування для друзів. Підключається лише на wishlist.html, після tools.css.
+   Рішення: design-system/snizhok/pages/tools.md, розділ «Вішліст v3». */
+
+/* ---------- Онбординг: три кроки в шапці ---------- */
+.wl-steps { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 14px; counter-reset: none; }
+.wl-steps li {
+  display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: var(--r-pill);
+  border: 1.5px solid var(--line); color: var(--text-2); font-size: 15.5px; line-height: 1.3;
+  transition: border-color var(--dur) ease, background-color var(--dur) ease, color var(--dur) ease;
+}
+.wl-steps b { color: var(--text); font-weight: 800; }
+.wl-steps__n { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font: 900 14px/1 var(--f); background: var(--surface); color: var(--text); }
+.wl-steps li[aria-current="step"] { border-color: var(--tangerine); background: rgba(242, 129, 29, .1); }
+.wl-steps li[aria-current="step"] .wl-steps__n { background: var(--tangerine); color: var(--ink); }
+.wl-steps li.is-done .wl-steps__n { background: var(--pine); color: var(--ink); font-size: 0; }
+.wl-steps li.is-done .wl-steps__n::before { content: "✓"; font-size: 16px; }
+
+/* ---------- Картки бажань у редакторі ---------- */
+.t-items { display: grid; gap: 12px; overflow-anchor: none; }
+.t-item.wl-ed {
+  position: relative; padding: 14px; border: 1.5px solid var(--line); border-radius: 18px; background: rgba(11, 21, 48, .55);
+  transition: border-color var(--dur) ease, box-shadow var(--dur) ease;
+}
+.t-item.wl-ed:first-child { padding-top: 14px; border-top: 1.5px solid var(--line); }
+.t-item.wl-ed.is-star { border-color: rgba(242, 129, 29, .65); }
+.t-item.wl-ed:focus-within { border-color: var(--link); }
+.t-item.wl-ed.is-drag { z-index: 2; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .8); border-color: var(--link); background: #15244A; }
+.wl-ed .t-item__top { grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 8px; }
+.wl-ed .wl-title { font-weight: 800; }
+
+.wl-grip {
+  display: inline-grid; place-items: center; width: 32px; height: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent;
+  color: var(--text-2); font: 900 16px/1 var(--f); letter-spacing: -3px; cursor: grab; touch-action: none;
+}
+.wl-grip:hover { color: var(--text); background: rgba(169, 200, 255, .08); }
+.wl-ed.is-drag .wl-grip { cursor: grabbing; }
+
+.wl-emo { padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 14px; touch-action: manipulation; }
+.wl-thumb {
+  position: relative; display: inline-grid; place-items: center; flex: none; width: 48px; height: 48px; overflow: hidden;
+  border-radius: 14px; background: linear-gradient(160deg, #FFFBEC, #F6E7B8); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .25) inset;
+}
+.wl-thumb__e { font-size: 26px; line-height: 1; }
+.wl-emo:hover .wl-thumb { box-shadow: 0 0 0 2px var(--link) inset; }
+
+.wl-star {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 12px; border-radius: var(--r-pill); cursor: pointer;
+  border: 1.5px solid var(--line); background: transparent; color: var(--text-2); font: 800 14.5px/1 var(--f); white-space: nowrap; touch-action: manipulation;
+  transition: border-color var(--dur) ease, color var(--dur) ease, background-color var(--dur) ease;
+}
+.wl-star .ico { width: 18px; height: 18px; }
+.wl-star:hover { border-color: var(--tangerine); color: #fff; }
+.wl-star[aria-pressed="true"] { background: var(--tangerine); border-color: var(--tangerine); color: var(--ink); }
+.wl-star[aria-pressed="true"] .ico { fill: currentColor; }
+
+.wl-picker { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; border-radius: 14px; background: rgba(21, 36, 74, .9); border: 1px solid var(--line); }
+.wl-picker__b { width: 44px; height: 44px; border-radius: 12px; border: 1.5px solid transparent; background: transparent; font-size: 22px; cursor: pointer; }
+.wl-picker__b:hover { background: rgba(169, 200, 255, .1); }
+.wl-picker__b[aria-pressed="true"] { border-color: var(--tangerine); background: rgba(242, 129, 29, .15); }
+
+.wl-more { border-radius: 12px; }
+.wl-more__sum {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 40px; padding: 4px 6px; cursor: pointer; list-style: none;
+  font-weight: 800; font-size: 14.5px; color: var(--link); border-radius: 10px;
+}
+.wl-more__sum::-webkit-details-marker { display: none; }
+.wl-more__sum::before { content: "▸"; display: inline-block; transition: transform var(--dur) ease; }
+.wl-more[open] > .wl-more__sum::before { transform: rotate(90deg); }
+.wl-more__got { font-weight: 600; color: var(--text-2); overflow-wrap: anywhere; }
+.wl-more[open] .wl-more__got { display: none; }
+.wl-ed .t-item__more { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 6px 0 0; }
+.wl-ed .wl-f--wide { grid-column: 1 / -1; }
+.wl-hint { font-size: 13.5px; color: var(--text-2); }
+.wl-ed .t-item__acts { margin-top: 2px; }
+
+/* ---------- Ідеї для порожнього списку ---------- */
+.wl-ideas { margin-top: 18px; display: grid; gap: 10px; }
+.wl-ideas__list { display: flex; flex-wrap: wrap; gap: 8px; }
+.wl-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border-radius: var(--r-pill); cursor: pointer;
+  border: 1.5px solid var(--line); background: rgba(21, 36, 74, .6); color: var(--text); font: 700 14.5px/1.2 var(--f); touch-action: manipulation;
+}
+.wl-chip:hover { border-color: var(--link); }
+
+/* ---------- Лист: картки з фото чи емодзі ---------- */
+.wl-cards li.wl-card { grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; }
+.wl-card .wl-thumb { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 0 0 1.5px #E6D9A8 inset; }
+.wl-card .wl-thumb__e { font-size: 34px; }
+.wl-card__body { display: grid; gap: 4px; min-width: 0; }
+.wl-card.is-star .wl-thumb { box-shadow: 0 0 0 2.5px var(--tangerine) inset; }
+.wl-note { font-style: italic; }
+.wl-card.is-taken .wl-thumb::after {
+  content: "✓"; position: absolute; right: -2px; bottom: -2px; width: 24px; height: 24px; display: grid; place-items: center;
+  border-radius: 50%; background: #17603F; color: #fff; font: 900 13px/1 var(--f); border: 2px solid var(--moon);
+}
+.wl-card.is-taken .paper__t { color: #2C3B5C; }
+.wl-pempty { display: flex; align-items: center; gap: 12px; font-style: normal; }
+.wl-pempty__e { font-size: 34px; }
+
+/* Фільтр і сортування — на світлому аркуші */
+.paper .wl-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+.paper .wl-chip { background: transparent; color: var(--ink); border-color: #C9BC8A; min-height: 40px; }
+.paper .wl-chip:hover { border-color: var(--ink); }
+.paper .wl-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--moon); }
+.wl-sort {
+  min-height: 40px; padding: 6px 12px; margin-left: auto; border-radius: 12px; border: 1.5px solid #C9BC8A; background: #FFFBEC;
+  color: var(--ink); font: 700 14.5px/1.2 var(--f); cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .wl-steps li { flex: 1 1 100%; }
+  .wl-grip { width: 44px; }
+  .wl-ed .t-item__more { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .t-item.wl-ed { padding: 12px 10px; }
+  .wl-ed .t-item__top { grid-template-columns: auto auto minmax(0, 1fr); }
+  .wl-ed .wl-title { grid-column: 1 / -1; grid-row: 2; }
+  .wl-ed .wl-star { justify-self: end; }
+  .wl-ed .t-item__more { grid-template-columns: minmax(0, 1fr); }
+  .wl-card .wl-thumb { width: 52px; height: 52px; }
+  .wl-card .wl-thumb__e { font-size: 28px; }
+  .wl-sort { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl-more__sum::before, .wl-steps li, .t-item.wl-ed { transition: none; }
+}

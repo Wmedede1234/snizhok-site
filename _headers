@@ -1,0 +1,71 @@
+# Cloudflare Pages: заголовки відповідей сайту (snizhok.ai). Файл потрапляє в корінь збірки (scripts/publish-site.sh --pages).
+# Правила збігаються за шляхом і ДОДАЮТЬСЯ одне до одного, тому кожен шлях має рівно одне правило з Cache-Control
+# (без перекриття на кшталт /* + /config.js). CSP лишається в <meta> кожної сторінки — тут її не дублюємо.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Сторінки й конфігурація: завжди перевіряємо свіжість (Pages віддає ETag → 304, це дешево).
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/santa.html
+  Cache-Control: public, max-age=0, must-revalidate
+/wishlist.html
+  Cache-Control: public, max-age=0, must-revalidate
+/config.js
+  Cache-Control: public, max-age=300, must-revalidate
+
+# Скрипти й стилі сайту: година (імена файлів без версій — довше не можна, інакше після релізу візьмуться старі).
+/main.js
+  Cache-Control: public, max-age=3600, must-revalidate
+/fx.js
+  Cache-Control: public, max-age=3600, must-revalidate
+/globe.js
+  Cache-Control: public, max-age=3600, must-revalidate
+/santa.js
+  Cache-Control: public, max-age=3600, must-revalidate
+/santa-server.js
+  Cache-Control: public, max-age=3600, must-revalidate
+/wishlist.js
+  Cache-Control: public, max-age=3600, must-revalidate
+/tools.js
+  Cache-Control: public, max-age=3600, must-revalidate
+/analytics.js
+  Cache-Control: public, max-age=3600, must-revalidate
+/styles.css
+  Cache-Control: public, max-age=3600, must-revalidate
+/tools.css
+  Cache-Control: public, max-age=3600, must-revalidate
+/santa.css
+  Cache-Control: public, max-age=3600, must-revalidate
+/wishlist.css
+  Cache-Control: public, max-age=3600, must-revalidate
+/engine/snezhok-engine.js
+  Cache-Control: public, max-age=3600, must-revalidate
+
+# Шрифти не змінюються під тим самим іменем — кеш на рік, без перевірок.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Зображення, значки, бібліотеки, спрайти рушія: імена без версій → тиждень із фоновим оновленням.
+# (Щоб поставити immutable й сюди, потрібні імена з хешем — окрема задача для збірки.)
+/img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/vendor/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/engine/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/favicon.svg
+  Cache-Control: public, max-age=86400
+/og.jpg
+  Cache-Control: public, max-age=86400
+/og.png
+  Cache-Control: public, max-age=86400
+
+# API живе у воркері (маршрут snizhok.ai/api/*), але на випадок, якщо запит дійде до Pages:
+/api/*
+  Cache-Control: no-store
