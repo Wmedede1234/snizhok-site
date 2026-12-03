@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Таємний Санта онлайн — жеребкування без реєстрації | Сніжок</title>
+  <meta name="description" content="Таємний Санта для друзів, родини чи офісу: впиши імена, проведи жеребкування й надішли кожному особисте посилання. Безкоштовно, без реєстрації та пошти.">
+  <meta name="theme-color" content="#0B1530">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:url" content="https://wmedede1234.github.io/snizhok-site/santa.html">
+  <meta property="og:title" content="Таємний Санта онлайн — жеребкування без реєстрації">
+  <meta property="og:description" content="Впиши імена, проведи жеребкування в браузері й надішли кожному особисте посилання. Безкоштовно, без реєстрації та пошти.">
+  <meta property="og:image" content="https://wmedede1234.github.io/snizhok-site/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Сніжок: сніговик, пінгвін і білочка на заметі під місяцем">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Таємний Санта онлайн — жеребкування без реєстрації">
+  <meta name="twitter:description" content="Впиши імена, проведи жеребкування в браузері й надішли кожному особисте посилання.">
+  <meta name="twitter:image" content="https://wmedede1234.github.io/snizhok-site/og.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/nunito-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-lat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="tools.css">
+  <link rel="stylesheet" href="santa.css">
+  <script src="config.js"></script>
+  <script src="analytics.js" defer></script>
+  <script src="vendor/qrcode.js" defer></script>
+  <script src="tools.js" defer></script>
+  <script src="santa.js" defer></script>
+  <script src="santa-server.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти до вмісту</a>
+
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="logo" href="index.html" aria-label="Сніжок — на головну">
+        <svg class="logo__flake" aria-hidden="true"><use href="#i-snow"/></svg>Сніжок
+      </a>
+      <nav class="nav" aria-label="Розділи">
+        <a href="wishlist.html">Список бажань</a>
+        <a href="santa.html" aria-current="page">Таємний Санта</a>
+        <a href="index.html#download">Завантажити Сніжок</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ ОРГАНІЗАТОР ============ -->
+    <div id="ss-org" hidden>
+      <section class="t-hero t-hero--center">
+        <div class="wrap">
+          <p class="t-kicker">Для свята разом</p>
+          <h1>Таємний Санта</h1>
+          <p class="t-lead">Впиши імена — жеребкування пройде просто у&nbsp;твоєму браузері. Кожен отримає особисте посилання з&nbsp;тим, кому він дарує. Без реєстрації та&nbsp;пошти.</p>
+        </div>
+      </section>
+
+      <section class="t-body" aria-label="Жеребкування">
+        <div class="wrap t-santa-max">
+          <ol class="t-steps" id="ss-steps" aria-label="Кроки">
+            <li data-step="1">Учасники</li>
+            <li data-step="2">Жеребкування</li>
+            <li data-step="3">Розіслати посилання</li>
+          </ol>
+
+          <!-- Крок 1 -->
+          <form class="t-panel" id="ss-form" novalidate autocomplete="off">
+            <div class="t-summary" id="ss-summary" role="alert" tabindex="-1" hidden>
+              <h2 id="ss-summary-title">Є що виправити</h2>
+              <ul id="ss-summary-list"></ul>
+            </div>
+
+            <h2 class="t-h">Про гру</h2>
+            <div class="t-fields t-fields--3">
+              <div class="t-field">
+                <label for="ss-event">Назва <span class="t-opt">необов'язково</span></label>
+                <input class="input" id="ss-event" maxlength="50" placeholder="Таємний Санта нашого офісу">
+              </div>
+              <div class="t-field">
+                <label for="ss-budget">Бюджет <span class="t-opt">необов'язково</span></label>
+                <input class="input" id="ss-budget" maxlength="30" placeholder="до 500 грн">
+              </div>
+              <div class="t-field">
+                <label for="ss-date">Коли обмін <span class="t-opt">необов'язково</span></label>
+                <input class="input" id="ss-date" type="date">
+              </div>
+              <div class="t-field t-field--wide">
+                <label for="ss-note">Слово від організатора <span class="t-opt">необов'язково, побачать усі</span></label>
+                <input class="input" id="ss-note" maxlength="140" placeholder="Подарунки кладемо під ялинку до 18:00">
+              </div>
+            </div>
+
+            <h2 class="t-h" id="ss-people-title">Учасники</h2>
+            <p class="t-sub">Щонайменше троє. Якщо хтось уже склав <a href="wishlist.html">список бажань</a>, встав посилання поруч з&nbsp;ім'ям — його отримає той, хто дарує.</p>
+            <ol class="t-people" id="ss-people" aria-labelledby="ss-people-title"></ol>
+            <button type="button" class="btn btn--ghost t-add" id="ss-add"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Додати учасника</button>
+            <p class="t-count" id="ss-count" aria-live="polite"></p>
+
+            <h2 class="t-h" id="ss-excl-title">Хто кому не&nbsp;дарує <span class="t-opt">необов'язково</span></h2>
+            <p class="t-sub">Наприклад, подружжя чи&nbsp;пара: ці&nbsp;двоє не&nbsp;витягнуть одне одного. Нікому з&nbsp;учасників це не&nbsp;показується.</p>
+            <ul class="t-excl" id="ss-excl" aria-labelledby="ss-excl-title"></ul>
+            <button type="button" class="btn btn--ghost t-add" id="ss-excl-add"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Додати пару</button>
+
+            <div class="t-share__btns">
+              <button type="submit" class="btn btn--cta btn--lg" id="ss-draw"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>Провести жеребкування</button>
+            </div>
+            <ul class="t-notes">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span>Імена нікуди не&nbsp;надсилаються: сервера немає. Результат зберігається лише у&nbsp;твоєму браузері та&nbsp;в&nbsp;особистих посиланнях.</span></li>
+            </ul>
+          </form>
+
+          <!-- Крок 3 -->
+          <div class="t-panel" id="ss-result" hidden>
+            <h2 class="t-h" id="ss-result-title" tabindex="-1">Готово! Розішли посилання</h2>
+            <p class="t-sub">Надішли кожному <b>його</b> посилання в&nbsp;особисті повідомлення. Хто кому дарує, тут не&nbsp;показано — тож можеш грати й&nbsp;сам.</p>
+            <p class="t-progress" id="ss-progress" aria-live="polite"></p>
+            <ol class="t-links" id="ss-links"></ol>
+            <ul class="t-notes">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>Не&nbsp;відкривай чужі посилання — зіпсуєш собі сюрприз. Сторінку можна закрити: список посилань збережеться в&nbsp;цьому браузері.</span></li>
+              <li><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><span>Посилання стиснене, але не&nbsp;зашифроване, тож його бачить кожен, у&nbsp;кого воно є. Надсилай людині лише її посилання й&nbsp;краще в&nbsp;особисті повідомлення, а&nbsp;не&nbsp;в&nbsp;загальний чат.</span></li>
+            </ul>
+            <div class="t-rowbtns">
+              <button type="button" class="linkbtn" id="ss-redraw"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-refresh"/></svg>Перетягнути заново</button>
+              <button type="button" class="linkbtn" id="ss-edit">Змінити учасників</button>
+              <button type="button" class="linkbtn" id="ss-new"><svg class="ico ico--sm" aria-hidden="true"><use href="#i-gift"/></svg>Нова гра</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ СЕРВЕРНИЙ РЕЖИМ (config.js → SANTA_API) ============ -->
+    <div id="sv" hidden>
+      <section class="t-hero t-hero--center">
+        <div class="wrap">
+          <p class="t-kicker" id="sv-kicker">Для свята разом</p>
+          <h1 id="sv-title">Таємний Санта</h1>
+          <p class="t-lead" id="sv-lead">Кожен записується сам, а&nbsp;пару дізнається з&nbsp;листа. Хто кому дарує, не&nbsp;бачить ніхто — навіть організатор.</p>
+        </div>
+      </section>
+
+      <section class="t-body" aria-live="polite">
+        <div class="wrap t-santa-max">
+          <p class="t-loading" id="sv-loading">Завантажуємо…</p>
+          <div class="t-summary" id="sv-error" role="alert" tabindex="-1" hidden><h2 id="sv-error-text"></h2></div>
+
+          <!-- Організатор: нова гра -->
+          <form class="t-panel" id="sv-new" novalidate hidden>
+            <p class="t-resume" id="sv-resume" hidden><a class="btn btn--ghost" id="sv-resume-link" href="#"></a></p>
+            <h2 class="t-h">Нова гра</h2>
+            <div class="t-fields t-fields--3">
+              <div class="t-field t-field--wide">
+                <label for="sv-n-title">Назва <span class="t-opt">необов'язково</span></label>
+                <input class="input" id="sv-n-title" maxlength="60" placeholder="Таємний Санта нашого офісу">
+              </div>
+              <div class="t-field">
+                <label for="sv-n-budget">Бюджет <span class="t-opt">необов'язково</span></label>
+                <input class="input" id="sv-n-budget" maxlength="30" placeholder="до 500 грн">
+              </div>
+              <div class="t-field">
+                <label for="sv-n-date">Коли обмін <span class="t-opt">необов'язково</span></label>
+                <input class="input" id="sv-n-date" type="date">
+              </div>
+              <div class="t-field t-field--wide">
+                <label for="sv-n-note">Слово від організатора <span class="t-opt">необов'язково, побачать усі</span></label>
+                <input class="input" id="sv-n-note" maxlength="200" placeholder="Подарунки кладемо під ялинку до 18:00">
+              </div>
+              <div class="t-field">
+                <label for="sv-n-name">Твоє ім'я</label>
+                <input class="input" id="sv-n-name" maxlength="40" autocomplete="given-name" required>
+              </div>
+              <div class="t-field">
+                <label for="sv-n-email">Твоя пошта</label>
+                <input class="input" id="sv-n-email" type="email" maxlength="254" autocomplete="email" inputmode="email" required aria-describedby="sv-n-email-hint">
+                <span class="t-opt" id="sv-n-email-hint">Сюди прийде посилання керування</span>
+              </div>
+            </div>
+            <div class="t-share__btns">
+              <button type="submit" class="btn btn--cta btn--lg" id="sv-n-go"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>Створити гру</button>
+            </div>
+            <ul class="t-notes">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span>Жеребкування проходить на&nbsp;сервері один раз. Ти бачиш лише, хто приєднався, — пари не&nbsp;бачиш. Дані гри видаляються після 31&nbsp;січня.</span></li>
+            </ul>
+            <p class="t-alt"><a href="santa.html?local=1">Без пошти — швидке жеребкування в&nbsp;браузері</a></p>
+          </form>
+
+          <!-- Організатор: керування -->
+          <div class="t-panel" id="sv-admin" hidden>
+            <h2 class="t-h" id="sv-a-head" tabindex="-1">Запроси учасників</h2>
+            <p class="t-sub">Кинь це посилання в&nbsp;загальний чат. Кожен впише своє ім'я та&nbsp;пошту — і&nbsp;підтвердить її з&nbsp;листа.</p>
+            <div class="t-joinlink">
+              <input class="input" id="sv-a-link" readonly aria-label="Посилання для учасників">
+              <div class="t-links__btns" id="sv-a-share"></div>
+            </div>
+
+            <h2 class="t-h">Учасники <span class="t-opt" id="sv-a-count"></span></h2>
+            <ul class="t-roster" id="sv-a-people"></ul>
+            <div class="sg-nudge" id="sv-a-nudgebox" hidden>
+              <p class="t-sub">Хтось ще не&nbsp;натиснув кнопку в&nbsp;листі? Надішлемо їм нагадування — раз на&nbsp;12&nbsp;годин.</p>
+              <button type="button" class="btn btn--ghost" id="sv-a-nudge"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>Нагадати тим, хто не&nbsp;підтвердив</button>
+            </div>
+
+            <div id="sv-a-exclbox">
+              <h2 class="t-h" id="sv-a-excl-title">Хто кому не&nbsp;дарує <span class="t-opt">необов'язково</span></h2>
+              <p class="t-sub">Наприклад, подружжя. Не&nbsp;більше двох пар на&nbsp;людину — щоб жеребкування лишалося чесним. Кожен бачить, скільки винятків стосується його.</p>
+              <ul class="t-excl" id="sv-a-excl" aria-labelledby="sv-a-excl-title"></ul>
+              <div class="t-excl__row" id="sv-a-excl-new">
+                <select class="input t-excl__sel" id="sv-a-xa" aria-label="Перший учасник пари"></select>
+                <span class="t-excl__and" aria-hidden="true">⇄</span>
+                <select class="input t-excl__sel" id="sv-a-xb" aria-label="Другий учасник пари"></select>
+                <button type="button" class="btn btn--ghost" id="sv-a-xadd"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Додати</button>
+              </div>
+            </div>
+
+            <div class="t-share__btns">
+              <button type="button" class="btn btn--cta btn--lg" id="sv-a-draw"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>Провести жеребкування</button>
+            </div>
+            <p class="t-progress" id="sv-a-status"></p>
+            <p class="t-chip sg-count" id="sv-a-gifts" hidden></p>
+            <ul class="t-notes">
+              <li><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span>Жеребкування одне. Скасувати можна щонайбільше двічі — і&nbsp;кожен учасник отримає про це лист, а&nbsp;на&nbsp;його картці буде видно лічильник.</span></li>
+            </ul>
+            <div class="t-rowbtns">
+              <button type="button" class="linkbtn" id="sv-a-reset" hidden><svg class="ico ico--sm" aria-hidden="true"><use href="#i-refresh"/></svg>Скасувати жеребкування</button>
+            </div>
+          </div>
+
+          <!-- Учасник: приєднатися -->
+          <form class="t-panel" id="sv-join" novalidate hidden>
+            <dl class="reveal__facts" id="sv-j-facts"></dl>
+            <div id="sv-j-open">
+              <h2 class="t-h">Записатися в&nbsp;гру</h2>
+              <div class="t-fields">
+                <div class="t-field">
+                  <label for="sv-j-name">Ім'я</label>
+                  <input class="input" id="sv-j-name" maxlength="40" autocomplete="given-name" required>
+                </div>
+                <div class="t-field">
+                  <label for="sv-j-email">Пошта</label>
+                  <input class="input" id="sv-j-email" type="email" maxlength="254" autocomplete="email" inputmode="email" required aria-describedby="sv-j-email-hint">
+                  <span class="t-opt" id="sv-j-email-hint">Прийде лист із твоєю парою</span>
+                </div>
+                <div class="t-field t-field--wide">
+                  <label for="sv-j-wish">Що хочеш отримати <span class="t-opt">необов'язково, побачить лише твій Санта</span></label>
+                  <textarea class="input t-area" id="sv-j-wish" maxlength="2000" rows="3" placeholder="Теплі шкарпетки, книжка про космос, без солодкого"></textarea>
+                </div>
+                <div class="t-field t-field--wide">
+                  <label for="sv-j-url">Посилання на список бажань <span class="t-opt">необов'язково</span></label>
+                  <input class="input" id="sv-j-url" maxlength="500" inputmode="url" placeholder="https://…">
+                </div>
+              </div>
+            </div>
+            <div id="sv-j-closed" hidden>
+              <h2 class="t-h">Жеребкування вже пройшло</h2>
+              <p class="t-sub">Загубив лист? Впиши свою пошту — надішлемо посилання ще раз.</p>
+              <div class="t-field">
+                <label for="sv-j-email2">Пошта</label>
+                <input class="input" id="sv-j-email2" type="email" maxlength="254" autocomplete="email" inputmode="email">
+              </div>
+            </div>
+            <div class="t-share__btns">
+              <button type="submit" class="btn btn--cta btn--lg" id="sv-j-go"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>Я в&nbsp;грі!</button>
+            </div>
+          </form>
+
+          <!-- Після запису: перевір пошту -->
+          <div class="t-panel t-center" id="sv-sent" hidden>
+            <h2 class="t-h" id="sv-sent-head" tabindex="-1">Перевір пошту 📬</h2>
+            <p class="t-sub">Ми надіслали лист із&nbsp;особистим посиланням. Натисни кнопку в&nbsp;листі — і&nbsp;ти в&nbsp;грі. Нема листа за&nbsp;кілька хвилин — зазирни в&nbsp;«Спам» чи&nbsp;«Промоакції».</p>
+          </div>
+
+          <!-- Учасник повернувся зі старим посиланням: після жеребкування токен змінюється -->
+          <form class="t-panel" id="sv-back" novalidate hidden>
+            <h2 class="t-h" id="sv-back-head" tabindex="-1">Жеребкування вже відбулось</h2>
+            <p class="t-sub" id="sv-back-sub">Твоє нове посилання — в&nbsp;останньому листі від Сніжка. Не знаходиш його? Впиши пошту — надішлемо ще раз.</p>
+            <div class="t-field">
+              <label for="sv-b-email">Пошта</label>
+              <input class="input" id="sv-b-email" type="email" maxlength="254" autocomplete="email" inputmode="email">
+            </div>
+            <div class="t-share__btns">
+              <button type="submit" class="btn btn--cta btn--lg" id="sv-b-go"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>Надіслати посилання ще раз</button>
+            </div>
+            <div class="t-rowbtns">
+              <button type="button" class="linkbtn" id="sv-b-new">Провести свою гру</button>
+            </div>
+          </form>
+
+          <!-- Учасник до жеребкування -->
+          <div class="t-panel" id="sv-wait" hidden>
+            <h2 class="t-h" id="sv-w-head" tabindex="-1"></h2>
+            <p class="t-sub" id="sv-w-sub">Чекаємо, поки організатор проведе жеребкування. Пару дізнаєшся з&nbsp;листа й&nbsp;за&nbsp;цим посиланням.</p>
+            <p class="t-chip" id="sv-w-meta"></p>
+            <h3 class="t-h t-h--sm">Хто в&nbsp;грі</h3>
+            <ul class="t-chips" id="sv-w-members"></ul>
+            <div class="t-rowbtns">
+              <button type="button" class="linkbtn" id="sv-w-leave">Вийти з&nbsp;гри</button>
+            </div>
+          </div>
+
+          <!-- Учасник: мій список бажань (до і після жеребкування) -->
+          <form class="t-panel" id="sv-mywish" novalidate hidden>
+            <h2 class="t-h">Мій список бажань</h2>
+            <p class="t-sub">Його побачить лише твій Санта. Можна змінювати будь-коли.</p>
+            <div class="t-fields">
+              <div class="t-field t-field--wide">
+                <label for="sv-m-wish">Що хочу отримати</label>
+                <textarea class="input t-area" id="sv-m-wish" maxlength="2000" rows="3"></textarea>
+              </div>
+              <div class="t-field t-field--wide">
+                <label for="sv-m-url">Посилання на список бажань <span class="t-opt">необов'язково, <a href="wishlist.html">скласти тут</a></span></label>
+                <input class="input" id="sv-m-url" maxlength="500" inputmode="url" placeholder="https://…">
+              </div>
+            </div>
+            <div class="t-share__btns"><button type="submit" class="btn btn--ghost" id="sv-m-save">Зберегти</button></div>
+          </form>
+
+          <!-- Учасник: статус подарунка -->
+          <div class="t-panel" id="sv-gift" hidden>
+            <h2 class="t-h">Подарунок</h2>
+            <p class="t-sub">Познач, коли подарунок буде готовий і&nbsp;коли отримаєш свій. Організатор бачить лише загальну кількість — без імен.</p>
+            <ul class="sg-status" id="sv-g-status"></ul>
+            <div class="t-share__btns sg-btns">
+              <button type="button" class="btn btn--ghost sg-toggle" id="sv-g-ready" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg>Мій подарунок готовий</button>
+              <button type="button" class="btn btn--ghost sg-toggle" id="sv-g-got" aria-pressed="false">Подарунок отримано 🎉</button>
+            </div>
+          </div>
+
+          <!-- Анонімні повідомлення -->
+          <div class="t-panel" id="sv-chat" hidden>
+            <h2 class="t-h">Анонімні питання</h2>
+            <p class="t-sub">Спитай розмір чи улюблений колір — ім'я Санти ніхто не&nbsp;побачить. Про нове повідомлення прийде лист.</p>
+            <div class="t-chat" id="sv-c-giftee"></div>
+            <div class="t-chat" id="sv-c-santa"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ УЧАСНИК ============ -->
+    <section class="wrap" id="ss-me" hidden aria-labelledby="ss-me-title">
+      <div class="reveal">
+        <p class="t-kicker" id="ss-me-event"></p>
+        <h1 id="ss-me-title"></h1>
+        <p class="reveal__lead" id="ss-me-lead">Ти в&nbsp;грі. Переконайся, що ніхто не&nbsp;підглядає, і&nbsp;відкрий подарунок.</p>
+        <p class="t-chip" id="ss-me-when" hidden></p>
+
+        <div class="reveal__card">
+          <button type="button" class="reveal__gift" id="ss-open">
+            <svg viewBox="0 0 220 220" width="210" height="210" aria-hidden="true" class="reveal__box">
+              <defs>
+                <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2574B"/><stop offset="1" stop-color="#B92C2A"/></linearGradient>
+                <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7466"/><stop offset="1" stop-color="#D23C36"/></linearGradient>
+                <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBEC"/><stop offset="1" stop-color="#F2DFA6"/></linearGradient>
+              </defs>
+              <ellipse cx="110" cy="204" rx="78" ry="10" fill="#060D22" opacity=".45"/>
+              <rect x="38" y="96" width="144" height="104" rx="10" fill="url(#gb)"/>
+              <rect x="96" y="96" width="28" height="104" fill="url(#gr)"/>
+              <rect x="38" y="96" width="144" height="16" fill="#7E1B1C" opacity=".35"/>
+              <g class="reveal__lid">
+                <rect x="28" y="66" width="164" height="38" rx="9" fill="url(#gl)"/>
+                <rect x="94" y="66" width="32" height="38" fill="url(#gr)"/>
+                <path d="M110 66c-10-26-44-34-48-16-3 14 22 18 48 16Zm0 0c10-26 44-34 48-16 3 14-22 18-48 16Z" fill="url(#gr)" stroke="#D9BE72" stroke-width="2"/>
+                <circle cx="110" cy="64" r="9" fill="#F2DFA6" stroke="#D9BE72" stroke-width="2"/>
+                <path d="M30 70q14-14 30-4 16-12 30-2 18-12 34 0 16-10 30 2 14-8 36 4v6H30Z" fill="#fff"/>
+              </g>
+            </svg>
+            <span class="reveal__hint">Відкрити, кому я&nbsp;дарую</span>
+          </button>
+
+          <div id="ss-out" hidden>
+            <div class="reveal__out">
+              <p class="reveal__label">Кому ти даруєш:</p>
+              <p class="reveal__name" id="ss-me-name"></p>
+            </div>
+            <dl class="reveal__facts" id="ss-me-facts"></dl>
+            <div class="reveal__acts" id="ss-me-acts"></div>
+            <button type="button" class="linkbtn reveal__hide" id="ss-hide">Сховати ім'я</button>
+          </div>
+          <p class="sr-only" id="ss-live" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="reveal__next">
+          <p>Допоможи своєму Санті: склади список бажань і&nbsp;надішли організатору.</p>
+          <div class="reveal__acts">
+            <a class="btn btn--ghost" href="wishlist.html"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Скласти список бажань</a>
+            <a class="btn btn--text" href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-snow"/></svg>Сніг на&nbsp;робочий стіл</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ПОШКОДЖЕНЕ ПОСИЛАННЯ ============ -->
+    <section class="wrap t-state" id="ss-bad" hidden>
+      <h1>Посилання пошкоджене</h1>
+      <p>Схоже, воно обрізалося під час копіювання. Попроси організатора надіслати нове.</p>
+      <div class="t-state__btns">
+        <a class="btn btn--cta" href="index.html">На головну</a>
+        <a class="btn btn--text" href="santa.html">Провести свою гру</a>
+      </div>
+    </section>
+
+    <!-- ============ ЩЕ ДЛЯ СВЯТА ============ -->
+    <section class="t-also" id="ss-also" aria-labelledby="also-title">
+      <div class="wrap">
+        <h2 id="also-title">Ще для свята</h2>
+        <div class="together__cards">
+          <a class="tcard" href="wishlist.html">
+            <h3>Список бажань</h3>
+            <p>Запиши, що хочеш отримати, і&nbsp;надішли друзям одним посиланням.</p>
+            <span class="tcard__go">Скласти список<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span>
+            <img src="img/gift.webp" alt="" width="128" height="128" loading="lazy" decoding="async">
+          </a>
+          <a class="tcard" href="index.html">
+            <h3>Сніжок на&nbsp;робочий стіл</h3>
+            <p>Сніг лягає на&nbsp;вікна, а&nbsp;сніговик кличе тебе на&nbsp;ім'я. Для Windows і&nbsp;macOS, безкоштовно.</p>
+            <span class="tcard__go">Подивитися<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span>
+            <img src="img/snowman.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p class="foot__brand"><svg class="logo__flake" aria-hidden="true"><use href="#i-snow"/></svg>Сніжок. З&nbsp;наступаючим!</p>
+      <p id="ss-foot">Сторінка не&nbsp;використовує cookies, аналітику та&nbsp;сервер. Жеребкування відбувається у&nbsp;твоєму браузері; результат зберігається в&nbsp;localStorage організатора та&nbsp;в&nbsp;особистих посиланнях.</p>
+      <p class="sign" lang="en">Vibe coded by Ihor Hryhorenko</p>
+    </div>
+  </footer>
+
+  <canvas id="flakes" aria-hidden="true"></canvas>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
